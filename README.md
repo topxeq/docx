@@ -1,26 +1,28 @@
 # Docx
 
-Go 语言编写的 Word (.docx) 文件处理库，仅使用标准库，无外部依赖。
+[中文](README_CN.md) | **English**
 
-## 特性
+A lightweight, zero-dependency Go library for reading and writing Microsoft Word (.docx) files using only the standard library.
 
-- ✅ 读取 docx 文件内容
-- ✅ 转换为纯文本
-- ✅ 添加和修改段落
-- ✅ 添加和修改表格
-- ✅ 添加批注
-- ✅ 修改文档元数据
-- ✅ 保存为新文件
+## Features
 
-## 安装
+- ✅ Read docx file content
+- ✅ Convert to plain text
+- ✅ Add and modify paragraphs
+- ✅ Add and modify tables
+- ✅ Add comments
+- ✅ Modify document metadata
+- ✅ Save as new file
+
+## Installation
 
 ```bash
 go get github.com/topxeq/docx
 ```
 
-## 快速开始
+## Quick Start
 
-### 打开文档
+### Open a Document
 
 ```go
 doc, err := docx.Open("document.docx")
@@ -29,17 +31,17 @@ if err != nil {
 }
 ```
 
-### 读取文本内容
+### Read Text Content
 
 ```go
 text := doc.Text()
 fmt.Println(text)
 
-// 或直接转换文件
+// Or convert file directly
 text, err := docx.ToText("document.docx")
 ```
 
-### 创建新文档
+### Create a New Document
 
 ```go
 doc := docx.New()
@@ -47,7 +49,7 @@ doc.AddParagraph("Hello, World!")
 doc.Save("output.docx")
 ```
 
-### 添加表格
+### Add a Table
 
 ```go
 table := doc.AddTable(3, 3)
@@ -56,14 +58,14 @@ table.SetCell(0, 1, "Header 2")
 table.SetCell(1, 0, "Data 1")
 ```
 
-### 添加批注
+### Add Comments
 
 ```go
 doc.AddComment("Author", "This is a comment")
 comments := doc.Comments()
 ```
 
-### 修改元数据
+### Modify Metadata
 
 ```go
 doc.SetMetadata(docx.Metadata{
@@ -77,35 +79,35 @@ meta := doc.Metadata()
 fmt.Println(meta.Title)
 ```
 
-## API 参考
+## API Reference
 
-### 函数
+### Functions
 
-| 函数 | 说明 |
-|------|------|
-| `Open(path string) (*Document, error)` | 打开 docx 文件 |
-| `OpenFromBytes(data []byte) (*Document, error)` | 从字节打开 |
-| `ToText(path string) (string, error)` | 转换为纯文本 |
-| `New() *Document` | 创建新文档 |
+| Function | Description |
+|----------|-------------|
+| `Open(path string) (*Document, error)` | Open a docx file |
+| `OpenFromBytes(data []byte) (*Document, error)` | Open from byte slice |
+| `ToText(path string) (string, error)` | Convert to plain text |
+| `New() *Document` | Create a new document |
 
-### Document 方法
+### Document Methods
 
-| 方法 | 说明 |
-|------|------|
-| `Save(path string) error` | 保存文档 |
-| `SaveAs(path string) error` | 另存为 |
-| `Bytes() ([]byte, error)` | 获取字节数据 |
-| `Text() string` | 获取纯文本 |
-| `ToTextBytes() []byte` | 获取纯文本字节 |
-| `AddParagraph(text string) *Paragraph` | 添加段落 |
-| `AddTable(rows, cols int) *Table` | 添加表格 |
-| `SetCell(row, col int, text string)` | 设置单元格内容 |
-| `AddComment(author, text string) error` | 添加批注 |
-| `Comments() []Comment` | 获取所有批注 |
-| `Metadata() Metadata` | 获取元数据 |
-| `SetMetadata(m Metadata) error` | 设置元数据 |
+| Method | Description |
+|--------|-------------|
+| `Save(path string) error` | Save document |
+| `SaveAs(path string) error` | Save as new file |
+| `Bytes() ([]byte, error)` | Get byte data |
+| `Text() string` | Get plain text |
+| `ToTextBytes() []byte` | Get plain text bytes |
+| `AddParagraph(text string) *Paragraph` | Add paragraph |
+| `AddTable(rows, cols int) *Table` | Add table |
+| `SetCell(row, col int, text string)` | Set cell content |
+| `AddComment(author, text string) error` | Add comment |
+| `Comments() []Comment` | Get all comments |
+| `Metadata() Metadata` | Get metadata |
+| `SetMetadata(m Metadata) error` | Set metadata |
 
-### 数据结构
+### Data Structures
 
 ```go
 type Metadata struct {
@@ -124,31 +126,30 @@ type Comment struct {
 }
 ```
 
-## 示例
+## Example
 
-查看 `example/` 目录获取完整示例。
+See `example/` directory for complete examples.
 
-运行示例：
+Run the example:
 
 ```bash
 cd example
 go run main.go
 ```
 
-## 项目结构
+## Project Structure
 
 ```
 docx/
-├── docx.go          # 包入口
-├── document.go      # Document 结构体
-├── writer.go        # 保存功能
-├── reader.go        # 读取功能（集成在 document.go）
-├── comment.go       # 批注处理
-├── metadata.go      # 元数据处理
-├── converter.go     # 转换功能
-├── docx_test.go     # 单元测试
-├── example/         # 示例代码
-└── README.md        # 本文档
+├── docx.go          # Package entry point
+├── document.go      # Document structure
+├── writer.go        # Save functionality
+├── comment.go       # Comment handling
+├── metadata.go      # Metadata handling
+├── converter.go     # Conversion functionality
+├── docx_test.go     # Unit tests
+├── example/         # Example code
+└── README.md        # This file
 ```
 
 ## License
